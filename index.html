@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9fc">
+  <meta name="description" content="WhereTac writes spatially grounded fingertip tactile features into scene voxels and regulates them with a predictive gate for contact-rich manipulation.">
+  <meta name="keywords" content="WhereTac, tactile sensing, point cloud, robot manipulation, visuotactile learning, diffusion policy">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="WhereTac: Predictive Spatial Tactile Conditioning of 3-D Point-Cloud Policies for Contact-Rich Manipulation">
+  <meta property="og:description" content="Predictive spatial tactile conditioning for contact-rich robot manipulation.">
+  <meta name="twitter:card" content="summary">
+  <meta name="citation_title" content="WhereTac: Predictive Spatial Tactile Conditioning of 3-D Point-Cloud Policies for Contact-Rich Manipulation">
+  <title>WhereTac | Predictive Spatial Tactile Conditioning</title>
+  <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="WhereTac home"><span class="brand-mark" aria-hidden="true">W</span><span>WhereTac</span></a>
+      <div class="nav-links"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#experiments">Experiments</a></div>
+    </nav>
+  </header>
+  <main id="main-content">
+    <section class="hero intro-hero" id="top" aria-labelledby="page-title">
+      <div class="container is-max-desktop hero-inner">
+        <p class="eyebrow">Academic project page <span aria-hidden="true">·</span> Robotics &amp; tactile learning</p>
+        <h1 id="page-title" class="title publication-title">WhereTac: <span>Predictive Spatial Tactile Conditioning of 3-D Point-Cloud Policies for Contact-Rich Manipulation</span></h1>
+        <p class="hero-deck">Putting fingertip contact information where it matters in a 3-D scene, when it matters during an action.</p>
+        <div class="hero-actions"><a class="button primary-button" href="#method">Explore the method</a><a class="button secondary-button" href="#abstract">Read the abstract</a></div>
+        <p class="release-note">Paper, author details, code, and media links will be added when available.</p>
+      </div>
+    </section>
+    <section class="teaser-section" aria-labelledby="overview-title">
+      <div class="container is-max-desktop">
+        <div class="figure-frame">
+          <div class="figure-heading"><span class="figure-kicker">Method at a glance</span><h2 id="overview-title">From fingertip response to spatial action conditioning</h2></div>
+          <img class="overview-image" src="static/images/method-overview.svg" alt="Conceptual pipeline: dual-fingertip marker history becomes a tactile field, is grounded in nearby 3-D scene voxels, weighted by a predictive gate, and passed to a diffusion action policy.">
+          <p class="figure-caption">Conceptual schematic. The final method figure can replace this illustration when supplied.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section abstract-section" id="abstract" aria-labelledby="abstract-title">
+      <div class="container is-max-desktop narrow-copy">
+        <p class="section-kicker">Overview</p><h2 id="abstract-title" class="section-title">Abstract</h2>
+        <p>Contact-rich manipulation requires robots to adapt grasping and motion as contact states evolve. Although point-cloud policies capture 3-D geometry, similar scene geometries can correspond to different fingertip contact states when surface engagement or subtle deformations are visually imperceptible. Effective tactile control therefore requires associating fingertip cues with relevant 3-D locations and regulating their influence over time. We propose WhereTac, a 3-D point-cloud manipulation policy with predictive spatial tactile conditioning. WhereTac encodes five-frame dual-fingertip marker displacements into a spatially resolved tactile field and, with anchor pose and tactile direction cues, writes grounded tactile features into existing scene voxel features in corresponding neighborhoods. Meanwhile, a predictive tactile gate predicts two-step marker displacement magnitudes from the tactile field to continuously modulate this update, conditioning denoising action generation on subtle contact changes at relevant locations. Across real-world whiteboard wiping, shuttlecock placement, and ketchup squeezing, WhereTac consistently outperforms RGB-based, vision-only point-cloud, and tactile point-cloud baselines in overall task success. Ablations further confirm higher average stage success rates over global feature concatenation and constant gating.</p>
+      </div>
+    </section>
+    <section class="section method-section" id="method" aria-labelledby="method-title">
+      <div class="container is-max-desktop">
+        <div class="section-intro"><p class="section-kicker">Approach</p><h2 id="method-title" class="section-title">Tactile cues in the right place, at the right time</h2><p>WhereTac updates visual voxel features near corresponding fingertip anchors. The tactile signal stays spatially structured while a forecast of upcoming marker response scales the local update.</p></div>
+        <div class="method-grid">
+          <article class="method-card"><span class="method-symbol" aria-hidden="true">▦</span><h3>Tactile Field Encoder</h3><p>Five recent frames of marker displacement from both fingertips become a spatially resolved tactile field.</p></article>
+          <article class="method-card"><span class="method-symbol" aria-hidden="true">◎</span><h3>Pose-Conditioned Tactile Grounding</h3><p>Fingertip anchors and direction cues associate tactile features with neighboring visual voxels.</p></article>
+          <article class="method-card"><span class="method-symbol" aria-hidden="true">∿</span><h3>Tactile Response Forecasting Gate</h3><p>Predicted marker displacement magnitudes at the next two time steps continuously regulate the write-in strength.</p></article>
+        </div>
+        <div class="method-callout"><strong>Spatial Contact Fusion</strong><p>Grounded tactile features are written into <em>existing</em> scene voxel features in corresponding neighborhoods. The resulting visual–tactile representation conditions diffusion-based action generation.</p></div>
+      </div>
+    </section>
+    <section class="section experiments-section" id="experiments" aria-labelledby="experiments-title">
+      <div class="container is-max-desktop">
+        <div class="section-intro"><p class="section-kicker">Real-world evaluation</p><h2 id="experiments-title" class="section-title">Three contact-rich tasks</h2><p>The tasks cover distinct contact structures, from tool interaction to deformable grasping and transitions between contact phases.</p></div>
+        <div class="task-grid">
+          <article class="task-card"><div class="task-media media-wiping" role="img" aria-label="Placeholder for a whiteboard wiping experiment image"><span>Experiment image coming soon</span></div><div class="task-content"><p class="task-type">Tool-mediated manipulation</p><h3>Whiteboard Wiping</h3><p>Grasp the eraser, move to the board, wipe the marks, and return.</p></div></article>
+          <article class="task-card"><div class="task-media media-shuttlecock" role="img" aria-label="Placeholder for a shuttlecock placement experiment image"><span>Experiment image coming soon</span></div><div class="task-content"><p class="task-type">Deformable-object manipulation</p><h3>Shuttlecock Placement</h3><p>Grasp the shuttlecock, move, align with the target tube, and place it inside.</p></div></article>
+          <article class="task-card"><div class="task-media media-ketchup" role="img" aria-label="Placeholder for a ketchup squeezing experiment image"><span>Experiment image coming soon</span></div><div class="task-content"><p class="task-type">Contact-phase transitions</p><h3>Ketchup Squeezing</h3><p>Grasp the bottle, move over the sandwich, squeeze, and return it to the holder.</p></div></article>
+        </div>
+      </div>
+    </section>
+    <section class="section findings-section" aria-labelledby="findings-title">
+      <div class="container is-max-desktop findings-layout">
+        <div><p class="section-kicker">Findings</p><h2 id="findings-title" class="section-title">Local conditioning improves task outcomes</h2></div>
+        <div class="findings-copy"><p>Across the three real-world tasks, WhereTac achieves higher overall task success than the RGB-based, vision-only point-cloud, and tactile point-cloud baselines in the current comparison. The reported ablations also favor local feature writing over global concatenation and predictive gating over a constant gate in mean stage success.</p><p class="evidence-note">Result figures and trial-level records will be added after the final evaluation materials are assembled.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container is-max-desktop footer-inner"><span>WhereTac</span><p>Page layout adapted from the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener noreferrer">Academic Project Page Template</a>, itself based on <a href="https://nerfies.github.io/" target="_blank" rel="noopener noreferrer">Nerfies</a>. Template content is licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</p></div></footer>
+</body>
+</html>
