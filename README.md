@@ -9,8 +9,11 @@ Run `python3 -m http.server 8000` in this directory and open `http://localhost:8
 ## Update the page
 
 - Edit `index.html` for title, abstract, and section copy.
-- Replace `static/images/method-overview.svg` with the final method figure and update its path and alt text in `index.html`.
-- Replace each `.task-media` placeholder with an experiment image in `static/images/`.
+- Replace the top `.video-slot` with the supplied project video. Add the file under `static/videos/` or embed a hosted video.
+- Replace the method `.image-slot` with the final method figure and expand the nearby text.
+- Replace each `.task-media` placeholder with an experiment image and its expanded task description.
+- Replace the experiment `.video-slot` with demonstration footage.
+- Media-slot styling is in `static/css/media.css`.
 - Add author, paper, code, and BibTeX links only after they are confirmed.
 
 The current comparison table has an unresolved scoring-label audit. Revisit public quantitative figures after that is resolved.

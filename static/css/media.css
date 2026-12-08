@@ -1,0 +1,91 @@
+/* Media spaces remain visible until the final project assets are supplied. */
+.hero-inner {
+  padding-top: 4rem;
+  padding-bottom: 2.4rem;
+}
+
+.publication-title {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.teaser-section {
+  padding-bottom: 4.2rem;
+}
+
+.video-slot,
+.image-slot {
+  border: 1px solid #cfdeed;
+  border-radius: 0.9rem;
+  background: linear-gradient(135deg, #eaf2fa, #f6f9fc);
+  color: #61758c;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.video-slot {
+  aspect-ratio: 16 / 9;
+  min-height: 210px;
+}
+
+.play-mark {
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 4px 20px #204f8322;
+  position: relative;
+}
+
+.play-mark::after {
+  content: "";
+  position: absolute;
+  left: 1.38rem;
+  top: 1.12rem;
+  border-top: 0.6rem solid transparent;
+  border-bottom: 0.6rem solid transparent;
+  border-left: 0.85rem solid #2867ab;
+}
+
+.content-figure {
+  margin: 0 0 2.2rem;
+}
+
+.image-slot {
+  aspect-ratio: 2 / 1;
+  min-height: 180px;
+}
+
+.content-figure figcaption {
+  margin-top: 0.65rem;
+  text-align: center;
+  color: #74859a;
+  font-size: 0.83rem;
+}
+
+.experiment-video {
+  margin-top: 2.5rem;
+}
+
+.experiment-video h3 {
+  font-size: 1.3rem;
+  font-weight: 750;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 760px) {
+  .hero-inner {
+    padding-top: 3rem;
+    padding-bottom: 2rem;
+  }
+  .video-slot {
+    min-height: 180px;
+  }
+}
