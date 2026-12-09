@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f9fc">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="WhereTac writes spatially grounded fingertip tactile features into scene voxels and regulates them with a predictive gate for contact-rich manipulation.">
   <meta name="keywords" content="WhereTac, tactile sensing, point cloud, robot manipulation, visuotactile learning, diffusion policy">
   <meta property="og:type" content="website">
@@ -15,22 +15,23 @@
   <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
   <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/index.css">
-  <link rel="stylesheet" href="static/css/media.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <main id="main-content">
     <section class="hero intro-hero" id="top" aria-labelledby="page-title">
       <div class="container is-max-desktop hero-inner">
-        <h1 id="page-title" class="title publication-title">WhereTac: <span>Predictive Spatial Tactile Conditioning of 3-D Point-Cloud Policies for Contact-Rich Manipulation</span></h1>
+        <h1 id="page-title" class="title publication-title">WhereTac: Predictive Spatial Tactile Conditioning of 3-D Point-Cloud Policies for Contact-Rich Manipulation</h1>
+        <p class="paper-authors" aria-label="Authors">*</p>
+        <p class="paper-affiliation" aria-label="Affiliation">*</p>
       </div>
     </section>
     <section class="teaser-section" aria-label="Project video">
       <div class="container is-max-desktop">
-        <!-- Replace this slot with the supplied project video. -->
-        <div class="video-slot" role="img" aria-label="Space reserved for the project video">
+        <!-- Replace this first media slot with the supplied project video. -->
+        <div class="video-slot lead-video" role="img" aria-label="Space reserved for the project video">
           <span class="play-mark" aria-hidden="true"></span>
-          <span>Project video will appear here</span>
+          <span>Project video</span>
         </div>
       </div>
     </section>
@@ -45,31 +46,31 @@
         <div class="section-intro"><h2 id="method-title" class="section-title">Method</h2><p>WhereTac updates visual voxel features near corresponding fingertip anchors. The tactile signal stays spatially structured while a forecast of upcoming marker response scales the local update.</p></div>
         <!-- Replace this slot and expand the surrounding text when the final method figure arrives. -->
         <figure class="content-figure">
-          <div class="image-slot" role="img" aria-label="Space reserved for the method figure"><span>Method figure will appear here</span></div>
-          <figcaption>Method figure and detailed explanation will be added with the paper materials.</figcaption>
+          <div class="image-slot" role="img" aria-label="Space reserved for the method figure"><span>Method figure</span></div>
+          <figcaption>Method overview figure will be added with the paper materials.</figcaption>
         </figure>
         <div class="method-grid">
-          <article class="method-card"><span class="method-symbol" aria-hidden="true">▦</span><h3>Tactile Field Encoder</h3><p>Five recent frames of marker displacement from both fingertips become a spatially resolved tactile field.</p></article>
-          <article class="method-card"><span class="method-symbol" aria-hidden="true">∿</span><h3>Tactile Response Forecasting Gate</h3><p>Predicted marker displacement magnitudes at the next two time steps continuously regulate the write-in strength.</p></article>
-          <article class="method-card"><span class="method-symbol" aria-hidden="true">◎</span><h3>Pose-Conditioned Tactile Grounding</h3><p>Fingertip anchors and direction cues associate tactile features with neighboring visual voxels.</p></article>
+          <article class="method-card"><h3>Tactile Field Encoder</h3><p>Five recent frames of marker displacement from both fingertips become a spatially resolved tactile field.</p></article>
+          <article class="method-card"><h3>Tactile Response Forecasting Gate</h3><p>Predicted marker displacement magnitudes at the next two time steps continuously regulate the write-in strength.</p></article>
+          <article class="method-card"><h3>Pose-Conditioned Tactile Grounding</h3><p>Fingertip anchors and direction cues associate tactile features with neighboring visual voxels.</p></article>
         </div>
         <div class="method-callout"><strong>Spatial Contact Fusion</strong><p>Grounded tactile features are written into <em>existing</em> scene voxel features in corresponding neighborhoods. The resulting visual–tactile representation conditions diffusion-based action generation.</p></div>
       </div>
     </section>
     <section class="section experiments-section" id="experiments" aria-labelledby="experiments-title">
       <div class="container is-max-desktop">
-        <div class="section-intro"><h2 id="experiments-title" class="section-title">Experiments</h2><p>The tasks cover distinct contact structures, from tool interaction to deformable grasping and transitions between contact phases. Task descriptions can be expanded alongside the final media.</p></div>
+        <div class="section-intro"><h2 id="experiments-title" class="section-title">Experiments</h2><p>The tasks cover distinct contact structures, from tool interaction to deformable grasping and transitions between contact phases.</p></div>
         <div class="task-grid">
-          <article class="task-card"><div class="task-media media-wiping" role="img" aria-label="Placeholder for a whiteboard wiping experiment image"><span>Experiment image coming soon</span></div><div class="task-content"><p class="task-type">Tool-mediated manipulation</p><h3>Whiteboard Wiping</h3><p>Grasp the eraser, move to the board, wipe the marks, and return.</p></div></article>
-          <article class="task-card"><div class="task-media media-shuttlecock" role="img" aria-label="Placeholder for a shuttlecock placement experiment image"><span>Experiment image coming soon</span></div><div class="task-content"><p class="task-type">Deformable-object manipulation</p><h3>Shuttlecock Placement</h3><p>Grasp the shuttlecock, move, align with the target tube, and place it inside.</p></div></article>
-          <article class="task-card"><div class="task-media media-ketchup" role="img" aria-label="Placeholder for a ketchup squeezing experiment image"><span>Experiment image coming soon</span></div><div class="task-content"><p class="task-type">Contact-phase transitions</p><h3>Ketchup Squeezing</h3><p>Grasp the bottle, move over the sandwich, squeeze, and return it to the holder.</p></div></article>
+          <article class="task-card"><div class="task-media" role="img" aria-label="Placeholder for a whiteboard wiping experiment image"><span>Experiment image</span></div><div class="task-content"><p class="task-type">Tool-mediated manipulation</p><h3>Whiteboard Wiping</h3><p>Grasp the eraser, move to the board, wipe the marks, and return.</p></div></article>
+          <article class="task-card"><div class="task-media" role="img" aria-label="Placeholder for a shuttlecock placement experiment image"><span>Experiment image</span></div><div class="task-content"><p class="task-type">Deformable-object manipulation</p><h3>Shuttlecock Placement</h3><p>Grasp the shuttlecock, move, align with the target tube, and place it inside.</p></div></article>
+          <article class="task-card"><div class="task-media" role="img" aria-label="Placeholder for a ketchup squeezing experiment image"><span>Experiment image</span></div><div class="task-content"><p class="task-type">Contact-phase transitions</p><h3>Ketchup Squeezing</h3><p>Grasp the bottle, move over the sandwich, squeeze, and return it to the holder.</p></div></article>
         </div>
         <!-- Replace this slot with real-world experiment footage when supplied. -->
         <div class="experiment-video">
           <h3>Experiment video</h3>
           <div class="video-slot" role="img" aria-label="Space reserved for experiment footage">
             <span class="play-mark" aria-hidden="true"></span>
-            <span>Experiment footage will appear here</span>
+            <span>Experiment video</span>
           </div>
         </div>
       </div>

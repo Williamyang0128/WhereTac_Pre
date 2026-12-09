@@ -13,7 +13,7 @@ Run `python3 -m http.server 8000` in this directory and open `http://localhost:8
 - Replace the method `.image-slot` with the final method figure and expand the nearby text.
 - Replace each `.task-media` placeholder with an experiment image and its expanded task description.
 - Replace the experiment `.video-slot` with demonstration footage.
-- Media-slot styling is in `static/css/media.css`.
+- Page layout and media-slot styling are in `static/css/index.css`.
 - Add author, paper, code, and BibTeX links only after they are confirmed.
 
 The current comparison table has an unresolved scoring-label audit. Revisit public quantitative figures after that is resolved.
@@ -24,4 +24,4 @@ After pushing to the intended repository, open **Settings → Pages**, choose **
 
 ## Attribution
 
-The layout is adapted from the [Academic Project Page Template](https://github.com/eliahuhorwitz/Academic-project-page-template), with visual references from [ProbeX](https://horwitz.ai/probex) and [Spectral DeTuning](https://horwitz.ai/spectral_detuning). The upstream template credits [Nerfies](https://nerfies.github.io/) and licenses its website under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The upstream Bulma stylesheet is retained.
+The layout is adapted from the [Academic Project Page Template](https://github.com/eliahuhorwitz/Academic-project-page-template), with visual direction from the [ImplicitRDP project page](https://implicit-rdp.github.io/). The upstream template credits [Nerfies](https://nerfies.github.io/) and licenses its website under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The upstream Bulma stylesheet is retained.
