@@ -14,6 +14,7 @@ Run `python3 -m http.server 8000` in this directory and open `http://localhost:8
 - Replace each `.task-media` placeholder with an experiment image and its expanded task description.
 - Replace the experiment `.video-slot` with demonstration footage.
 - Page layout and media-slot styling are in `static/css/index.css`.
+- Replace each `.resource-pill` placeholder with an `<a>` only after its Paper, arXiv, Code, Data, or Models URL is public and verified.
 - Add author, paper, code, and BibTeX links only after they are confirmed.
 
 The current comparison table has an unresolved scoring-label audit. Revisit public quantitative figures after that is resolved.
