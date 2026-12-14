@@ -25,10 +25,8 @@
       <p class="paper-affiliation" aria-label="Affiliation">*</p>
       <div class="resource-links" aria-label="Project resources">
         <span class="resource-pill" aria-label="Paper link coming soon" title="Link coming soon"><span aria-hidden="true">▤</span>Paper</span>
-        <span class="resource-pill" aria-label="arXiv link coming soon" title="Link coming soon"><span aria-hidden="true">𝑋</span>arXiv</span>
-        <span class="resource-pill" aria-label="Code link coming soon" title="Link coming soon"><span aria-hidden="true">&lt;/&gt;</span>Code</span>
-        <span class="resource-pill" aria-label="Data link coming soon" title="Link coming soon"><span aria-hidden="true">▥</span>Data</span>
-        <span class="resource-pill" aria-label="Models link coming soon" title="Link coming soon"><span aria-hidden="true">⬡</span>Models</span>
+        <span class="resource-pill"><span aria-hidden="true">&lt;/&gt;</span>Code (Coming Soon)</span>
+        <span class="resource-pill"><span aria-hidden="true">▥</span>Data (Coming Soon)</span>
       </div>
     </header>
 
@@ -42,14 +40,17 @@
     <section class="section section-soft" id="abstract" aria-labelledby="abstract-title">
       <div class="container prose">
         <h2 id="abstract-title">Abstract</h2>
-        <p>Contact-rich manipulation requires a robot to respond to fingertip contact changes that can be hidden in visually similar 3-D scenes. WhereTac turns recent dual-fingertip marker motion into a spatial tactile field, grounds those cues near the corresponding fingertips in existing scene voxel features, and uses a short-horizon tactile forecast to regulate the update. The resulting representation conditions a diffusion policy for action generation. Across real-world whiteboard wiping, shuttlecock placement, and ketchup squeezing, WhereTac achieves higher overall task success than the RGB, point-cloud vision, and tactile point-cloud baselines evaluated in the manuscript.</p>
+        <p>Contact-rich manipulation requires robots to adapt grasping and motion as contact states evolve. Although point-cloud policies capture 3-D geometry, similar scene geometries can correspond to different fingertip contact states when surface engagement or subtle deformations are visually imperceptible. Effective tactile control therefore requires associating fingertip cues with relevant 3-D locations and regulating their influence over time. We propose WhereTac, a 3-D point-cloud manipulation policy with predictive spatial tactile conditioning. WhereTac encodes five-frame dual-fingertip marker displacements into a spatially resolved tactile field and, with anchor pose and tactile direction cues, writes grounded tactile features into existing scene voxel features in corresponding neighborhoods. Meanwhile, a predictive tactile gate predicts two-step marker displacement magnitudes from the tactile field to continuously modulate this update, conditioning denoising action generation on subtle contact changes at relevant locations. Across real-world whiteboard wiping, shuttlecock placement, and ketchup squeezing, WhereTac consistently outperforms RGB-based, vision-only point-cloud, and tactile point-cloud baselines in overall task success. Ablations further confirm higher average stage success rates over global feature concatenation and constant gating. Our Project website: <a href="https://www.wheretac.top">www.wheretac.top</a>.</p>
       </div>
     </section>
 
     <section class="section" id="method" aria-labelledby="method-title">
       <div class="container">
         <h2 id="method-title">Method</h2>
-        <p class="section-lead">WhereTac combines scene geometry with tactile cues at the places where the gripper can affect the scene.</p>
+        <div class="method-overview">
+          <p>The point-cloud branch voxelizes the observed scene and uses a sparse 3-D encoder to retain spatially indexed visual features. In parallel, a shared encoder turns five recent marker-displacement frames from both fingertips into a spatial tactile field. A forecasting gate predicts the magnitude of the next two marker responses from that field and continuously adjusts the strength of the tactile update.</p>
+          <p>Fingertip pose and tactile direction cues place these features near their corresponding locations in the 3-D scene. WhereTac writes them into nearby <em>existing</em> visual voxel features, then passes the updated scene through the remaining encoder, a Transformer readout, and a diffusion action head. This preserves the scene's geometric support while making local contact information available during action generation.</p>
+        </div>
         <figure class="featured-figure">
           <a href="static/images/paper/architecture.webp" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size WhereTac architecture figure">
             <img src="static/images/paper/architecture.webp" width="2800" height="1038" alt="WhereTac architecture: point-cloud visual features, predictive tactile grounding, spatial contact fusion, and diffusion action generation.">
@@ -61,15 +62,12 @@
           <article><span class="step-number">02</span><h3>Predictive gate</h3><p>A forecast of the next two marker responses continuously adjusts how strongly tactile features are written.</p></article>
           <article><span class="step-number">03</span><h3>Spatial contact fusion</h3><p>Pose and direction cues ground tactile features in local 3-D neighborhoods of existing scene voxels.</p></article>
         </div>
-        <details class="detail-figure">
-          <summary>Explore the tactile grounding module <span aria-hidden="true">↗</span></summary>
-          <figure>
-            <a href="static/images/paper/tactile-grounding.webp" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size tactile grounding module figure">
-              <img src="static/images/paper/tactile-grounding.webp" width="2400" height="1766" loading="lazy" alt="Detailed tactile module showing the field encoder, response forecasting gate, pose-conditioned anchors, and tactile directions.">
-            </a>
-            <figcaption>The tactile branch produces spatial features, 3-D anchors, and a continuous gate for local visual-feature writing.</figcaption>
-          </figure>
-        </details>
+        <figure class="detail-figure">
+          <a href="static/images/paper/tactile-grounding.webp" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size tactile grounding module figure">
+            <img src="static/images/paper/tactile-grounding.webp" width="2400" height="1766" loading="lazy" alt="Detailed tactile module showing the field encoder, response forecasting gate, pose-conditioned anchors, and tactile directions.">
+          </a>
+          <figcaption>The tactile branch produces spatial features, 3-D anchors, and a continuous gate for local visual-feature writing. Open the figure for a closer view.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -105,7 +103,10 @@
             </tbody>
           </table>
         </div>
-        <p class="results-note">The paper also reports higher average stage success for local tactile fusion than global feature concatenation, and for predictive gating than a constant gate.</p>
+        <div class="results-analysis">
+          <p>WhereTac reaches 86.67%, 90.00%, and 80.00% overall task success on whiteboard wiping, shuttlecock placement, and ketchup squeezing, respectively. These results are 10.00–13.33 percentage points above the strongest baseline, 3D-ViTac. The gains span tool-mediated contact, a deformable object, and a task that changes from holding to squeezing and back again.</p>
+          <p>Ablations provide a more focused comparison: with the forecasting gate retained, local tactile writing improves average stage success over global tactile feature concatenation on all three tasks. With local writing retained, the predictive gate also improves average stage success over a constant gate. Together, these results support placing tactile cues in the relevant 3-D neighborhoods and adjusting their influence as contact evolves under the evaluated settings.</p>
+        </div>
         <div class="gallery-heading"><h3>From trials to tactile response</h3><div class="gallery-controls"><button type="button" class="gallery-arrow" data-direction="-1" aria-label="Previous figure">←</button><button type="button" class="gallery-arrow" data-direction="1" aria-label="Next figure">→</button></div></div>
         <div class="figure-rail" aria-label="Result figures" tabindex="0">
           <figure class="rail-slide"><a href="static/images/paper/qualitative-comparison.webp" target="_blank" rel="noopener noreferrer"><img src="static/images/paper/qualitative-comparison.webp" width="3600" height="1634" loading="lazy" alt="Representative successful WhereTac rollouts alongside baseline failure cases across three tasks."></a><figcaption>Representative outcomes across the three tasks. Open the figure to inspect the full comparison.</figcaption></figure>

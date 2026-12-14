@@ -33,6 +33,9 @@ button { font: inherit; }
 .prose { max-width: 860px; }
 .prose p { margin: 0; font-size: 1.05rem; line-height: 1.85; }
 .section-lead { max-width: 850px; margin: 0 auto 2.1rem; text-align: center; font-size: 1.04rem; line-height: 1.7; }
+.method-overview { max-width: 850px; margin: 0 auto 2.2rem; font-size: 1.02rem; line-height: 1.78; }
+.method-overview p { margin: 0; }
+.method-overview p + p { margin-top: 1rem; }
 
 figure { margin: 0; }
 figcaption { margin-top: .7rem; color: var(--muted); text-align: center; font-size: .88rem; line-height: 1.55; }
@@ -45,11 +48,7 @@ figcaption { margin-top: .7rem; color: var(--muted); text-align: center; font-si
 .step-number { display: block; margin-bottom: .3rem; color: var(--blue); font-size: .8rem; font-weight: 700; letter-spacing: .06em; }
 .method-steps h3 { margin: 0 0 .35rem; color: var(--ink); font-size: 1.17rem; }
 .method-steps p { margin: 0; font-size: .96rem; line-height: 1.65; }
-.detail-figure { border-top: 1px solid var(--line); }
-.detail-figure summary { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; color: var(--blue); cursor: pointer; font-weight: 700; list-style: none; }
-.detail-figure summary::-webkit-details-marker { display: none; }
-.detail-figure summary span { font-size: 1.25rem; }
-.detail-figure[open] figure { padding-bottom: 1.2rem; }
+.detail-figure { padding-top: 1.9rem; border-top: 1px solid var(--line); }
 .detail-figure img { border: 1px solid #e6e6e6; }
 
 .task-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
@@ -72,7 +71,9 @@ figcaption { margin-top: .7rem; color: var(--muted); text-align: center; font-si
 .results-table tbody th { color: var(--ink); font-weight: 500; }
 .results-table .ours { background: #eef4f8; }
 .results-table .ours th, .results-table .ours td { color: #153d61; font-weight: 700; }
-.results-note { max-width: 850px; margin: 0 auto 3.2rem; color: #555; font-size: .95rem; }
+.results-analysis { max-width: 850px; margin: 0 auto 3.2rem; color: #4d4d4d; font-size: 1rem; line-height: 1.78; }
+.results-analysis p { margin: 0; }
+.results-analysis p + p { margin-top: 1rem; }
 .gallery-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .85rem; }
 .gallery-heading h3 { margin: 0; color: var(--ink); font-size: 1.34rem; }
 .gallery-controls { display: flex; gap: .4rem; }
